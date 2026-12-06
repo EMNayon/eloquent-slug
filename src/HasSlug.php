@@ -1,6 +1,6 @@
 <?php
 
-namespace Sanvalabs\Sluggable;
+namespace Sanvalabs\EloquentSlug;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -27,12 +27,12 @@ trait HasSlug
 
     public function getSlugSource(): string
     {
-        return property_exists($this, 'slugFrom') ? $this->slugFrom : config('sluggable.source');
+        return property_exists($this, 'slugFrom') ? $this->slugFrom : config('eloquent-slug.source');
     }
 
     public function getSlugColumn(): string
     {
-        return property_exists($this, 'slugColumn') ? $this->slugColumn : config('sluggable.column');
+        return property_exists($this, 'slugColumn') ? $this->slugColumn : config('eloquent-slug.column');
     }
 
     protected function generateSlug(): void
@@ -47,7 +47,7 @@ trait HasSlug
         }
 
         $isNew = ! $this->exists || blank($this->{$column});
-        $titleChanged = $this->isDirty($this->getSlugSource()) && config('sluggable.regenerate_on_update');
+        $titleChanged = $this->isDirty($this->getSlugSource()) && config('eloquent-slug.regenerate_on_update');
 
         if ($isNew || $titleChanged) {
             $this->{$column} = $this->makeUniqueSlug((string) $this->{$this->getSlugSource()});
@@ -61,7 +61,7 @@ trait HasSlug
         $count = 2;
 
         while ($this->slugExists($unique)) {
-            $unique = $slug.config('sluggable.separator').$count++;
+            $unique = $slug.config('eloquent-slug.separator').$count++;
         }
 
         return $unique;
@@ -69,9 +69,9 @@ trait HasSlug
 
     protected function slugify(string $value): string
     {
-        $separator = config('sluggable.separator');
+        $separator = config('eloquent-slug.separator');
 
-        if (! config('sluggable.keep_unicode')) {
+        if (! config('eloquent-slug.keep_unicode')) {
             return Str::slug($value, $separator);
         }
 

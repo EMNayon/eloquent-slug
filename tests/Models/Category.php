@@ -1,9 +1,9 @@
 <?php
 
-namespace Sanvalabs\Sluggable\Tests\Models;
+namespace Sanvalabs\EloquentSlug\Tests\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Sanvalabs\Sluggable\HasSlug;
+use Sanvalabs\EloquentSlug\HasSlug;
 
 class Category extends Model
 {

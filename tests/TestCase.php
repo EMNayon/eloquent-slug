@@ -1,17 +1,17 @@
 <?php
 
-namespace Sanvalabs\Sluggable\Tests;
+namespace Sanvalabs\EloquentSlug\Tests;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Sanvalabs\Sluggable\SluggableServiceProvider;
+use Sanvalabs\EloquentSlug\EloquentSlugServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
     protected function getPackageProviders($app): array
     {
-        return [SluggableServiceProvider::class];
+        return [EloquentSlugServiceProvider::class];
     }
 
     /**

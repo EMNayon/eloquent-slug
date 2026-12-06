@@ -1,5 +1,5 @@
 {
-    "name": "sanvalabs/laravel-sluggable",
+    "name": "sanvalabs/eloquent-slug",
     "description": "Generate unique slugs for Eloquent models automatically.",
     "keywords": ["laravel", "eloquent", "slug", "sluggable", "bangla"],
     "type": "library",
@@ -21,18 +21,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Sanvalabs\\Sluggable\\": "src/"
+            "Sanvalabs\\EloquentSlug\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Sanvalabs\\Sluggable\\Tests\\": "tests/"
+            "Sanvalabs\\EloquentSlug\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Sanvalabs\\Sluggable\\SluggableServiceProvider"
+                "Sanvalabs\\EloquentSlug\\EloquentSlugServiceProvider"
             ]
         }
     },

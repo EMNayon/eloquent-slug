@@ -1,4 +1,4 @@
-# Laravel Sluggable
+# Eloquent Slug
 
 Generate unique slugs for Eloquent models automatically, with Bangla support.
 
@@ -16,7 +16,7 @@ Post::create(['title' => 'আমার সোনার বাংলা'])->slug;
 ## Installation
 
 ```bash
-composer require sanvalabs/laravel-sluggable
+composer require sanvalabs/eloquent-slug
 ```
 
 The service provider is registered automatically (Laravel package auto-discovery).
@@ -38,7 +38,7 @@ Schema::create('posts', function (Blueprint $table) {
 
 ```php
 use Illuminate\Database\Eloquent\Model;
-use Sanvalabs\Sluggable\HasSlug;
+use Sanvalabs\EloquentSlug\HasSlug;
 
 class Post extends Model
 {
@@ -122,10 +122,10 @@ class Category extends Model
 Publish the config file:
 
 ```bash
-php artisan vendor:publish --tag=sluggable-config
+php artisan vendor:publish --tag=eloquent-slug-config
 ```
 
-`config/sluggable.php`:
+`config/eloquent-slug.php`:
 
 | Key | Default | Description |
 |---|---|---|

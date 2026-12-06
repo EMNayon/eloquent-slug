@@ -1,10 +1,10 @@
 <?php
 
-namespace Sanvalabs\Sluggable\Tests;
+namespace Sanvalabs\EloquentSlug\Tests;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sanvalabs\Sluggable\Tests\Models\Category;
-use Sanvalabs\Sluggable\Tests\Models\Post;
+use Sanvalabs\EloquentSlug\Tests\Models\Category;
+use Sanvalabs\EloquentSlug\Tests\Models\Post;
 
 class HasSlugTest extends TestCase
 {
@@ -39,7 +39,7 @@ class HasSlugTest extends TestCase
     #[Test]
     public function it_can_regenerate_the_slug_on_update(): void
     {
-        config(['sluggable.regenerate_on_update' => true]);
+        config(['eloquent-slug.regenerate_on_update' => true]);
 
         $post = Post::create(['title' => 'Hello World']);
         $post->update(['title' => 'Goodbye World']);
@@ -50,7 +50,7 @@ class HasSlugTest extends TestCase
     #[Test]
     public function saving_without_changes_keeps_the_same_slug(): void
     {
-        config(['sluggable.regenerate_on_update' => true]);
+        config(['eloquent-slug.regenerate_on_update' => true]);
 
         $post = Post::create(['title' => 'Hello World']);
         $post->update(['title' => 'Hello World']);
@@ -77,7 +77,7 @@ class HasSlugTest extends TestCase
     #[Test]
     public function it_can_keep_bangla_letters(): void
     {
-        config(['sluggable.keep_unicode' => true]);
+        config(['eloquent-slug.keep_unicode' => true]);
 
         $post = Post::create(['title' => 'আমার সোনার বাংলা!']);
 
@@ -87,7 +87,7 @@ class HasSlugTest extends TestCase
     #[Test]
     public function it_uses_the_separator_from_config(): void
     {
-        config(['sluggable.separator' => '_']);
+        config(['eloquent-slug.separator' => '_']);
 
         $this->assertSame('hello_world', Post::create(['title' => 'Hello World'])->slug);
         $this->assertSame('hello_world_2', Post::create(['title' => 'Hello World'])->slug);
